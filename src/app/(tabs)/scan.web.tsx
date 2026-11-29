@@ -25,7 +25,7 @@ export default function Scan() {
   const [error, setError] = useState("");
   const [notes, setNotes] = useState<string[]>([]);
   const [result, setResult] = useState<Result | null>(null);
-  const [ocrLanguage, setOcrLanguage] = useState("English / Hinglish");
+  const [ocrLanguage, setOcrLanguage] = useState("Mandarin (Simplified Chinese)");
   const photo = useRef<HTMLInputElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const current = useRef<AbortController | null>(null);
@@ -84,7 +84,7 @@ export default function Scan() {
           ? "eng+spa"
           : ocrLanguage === "Hindi"
             ? "eng+hin"
-            : "eng",
+            : "eng+chi_sim",
         (message) => {
           if (!controller.signal.aborted) setStatus(message);
         },
@@ -130,7 +130,7 @@ export default function Scan() {
       <Card>
         <Label>LANGUAGE ON THE PAGE</Label>
         <Choices
-          values={["English / Hinglish", "Spanish", "Hindi"]}
+          values={["Mandarin (Simplified Chinese)", "Spanish", "Hindi"]}
           value={ocrLanguage}
           onChange={(v) => {
             if (!busy) setOcrLanguage(v);

@@ -111,7 +111,7 @@ Reading reference: [Charles Schwab 2025 Annual Report](https://content.schwab.co
 
 ### Automatic Scan (browser edition)
 
-Scan accepts camera captures/photos, PDFs and UTF-8 TXT files. Tesseract.js performs local OCR (English/Hinglish, Spanish, or Hindi); PDF.js reads embedded PDF text and renders image-only pages for OCR. All engine files and language data are served with the app. Documents are never uploaded. Initial engine loading requires internet; full offline engine availability is not guaranteed.
+Scan accepts camera captures/photos, PDFs and UTF-8 TXT files. Tesseract.js performs local OCR (Mandarin in Simplified Chinese, Spanish, or Hindi, each with English text recognition); PDF.js reads embedded PDF text and renders image-only pages for OCR. All engine files and language data are served with the app. Documents are never uploaded. Initial engine loading requires internet; full offline engine availability is not guaranteed.
 
 Extraction automatically runs the existing curated explanation engine, showing matching glossary concepts or a supported scenario, not a generated summary of arbitrary documents. Text remains editable. Limits: 20 MB, first 10 PDF pages, 5,000 characters; truncation is announced. There is progress, cancellation, a three-minute timeout, and unreadable/encrypted document feedback. Word documents should be exported to PDF or TXT first. Native Expo preview still supports photo selection/paste; automatic extraction is implemented in the deployed browser app. Mobile camera capture depends on browser/device support.
 
