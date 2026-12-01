@@ -23,7 +23,7 @@ export default function Learn() {
     [flash, setFlash] = useState(false),
     [index, setIndex] = useState(0),
     [revealed, setRevealed] = useState(false);
-  const language = data.profile?.language || "Hindi / Hinglish";
+  const language = data.profile?.language || "Hindi";
   const items = (
     filter === "Explore all"
       ? terms(language)

@@ -1,3 +1,4 @@
+import { scanReviewReason, noScanMatches } from "../../services/scan-review";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import {
@@ -25,7 +26,10 @@ export default function Scan() {
   const [error, setError] = useState("");
   const [notes, setNotes] = useState<string[]>([]);
   const [result, setResult] = useState<Result | null>(null);
-  const [ocrLanguage, setOcrLanguage] = useState("Mandarin (Simplified Chinese)");
+  const [ocrLanguage, setOcrLanguage] = useState("");
+  const [ocrConfidence, setOcrConfidence] = useState<number | undefined>();
+  const [explaining, setExplaining] = useState(false);
+  const lastFile = useRef<File | undefined>(undefined);
   const photo = useRef<HTMLInputElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const current = useRef<AbortController | null>(null);
@@ -34,10 +38,28 @@ export default function Scan() {
     setResult(null);
   }, [data.profile?.language]);
 
-  async function generate(value: string, signal?: AbortSignal) {
+  async function generate(
+    value: string,
+    signal?: AbortSignal,
+    confidence: number | null = ocrConfidence ?? null,
+  ) {
+    setError("");
+    setResult(null);
+    if (!value.trim()) {
+      setError(
+        "There is no text to explain yet. Finish scanning, or paste text into the review box.",
+      );
+      return;
+    }
+    const review = scanReviewReason(value, confidence ?? undefined);
+    if (review) {
+      setError(review);
+      return;
+    }
+    setExplaining(true);
     try {
       const output = await explain({
-        language: data.profile?.language || "English",
+        language: data.profile?.language || "Hindi",
         stage: data.profile?.stage || "Student",
         field: data.profile?.field || "General Business",
         action: "understand",
@@ -47,12 +69,23 @@ export default function Scan() {
     } catch (e) {
       if (!signal?.aborted)
         setError(
-          e instanceof Error ? e.message : "Could not explain this text.",
+          e instanceof Error
+            ? e.message.startsWith("No matching term")
+              ? noScanMatches
+              : e.message
+            : "Could not explain this text.",
         );
+    } finally {
+      setExplaining(false);
     }
   }
-  async function read(selected?: File) {
+  async function read(selected?: File, language = ocrLanguage) {
     if (!selected) return;
+    if (!language) {
+      setError("Choose the language printed on the page before scanning.");
+      return;
+    }
+    lastFile.current = selected;
     current.current?.abort();
     const controller = new AbortController();
     current.current = controller;
@@ -60,6 +93,7 @@ export default function Scan() {
     setError("");
     setResult(null);
     setText("");
+    setOcrConfidence(undefined);
     setNotes([]);
     setName(selected.name);
     setStatus("Preparing your document…");
@@ -80,11 +114,7 @@ export default function Scan() {
       if (controller.signal.aborted) return;
       const output = await scanner.extract(
         selected,
-        ocrLanguage === "Spanish"
-          ? "eng+spa"
-          : ocrLanguage === "Hindi"
-            ? "eng+hin"
-            : "eng+chi_sim",
+        language === "Spanish" ? "eng+spa" : "eng+hin",
         (message) => {
           if (!controller.signal.aborted) setStatus(message);
         },
@@ -92,9 +122,18 @@ export default function Scan() {
       );
       if (controller.signal.aborted) return;
       setText(output.text);
+      setOcrConfidence(output.confidence);
       setNotes(output.notes);
-      setStatus("Text extracted.");
-      await generate(output.text, controller.signal);
+      setStatus("Text extracted. Review it below.");
+      setBusy(false);
+      const review = scanReviewReason(output.text, output.confidence);
+      if (review) setError(review);
+      else
+        await generate(
+          output.text,
+          controller.signal,
+          output.confidence ?? null,
+        );
     } catch (e) {
       if (!controller.signal.aborted) {
         setError(
@@ -125,17 +164,25 @@ export default function Scan() {
     >
       <Copy>
         Photograph a page or choose a file. We’ll extract the text and explain
-        the business terms automatically.
+        supported business terms when the text is clear. This is a glossary
+        lookup, not a full document translation.
       </Copy>
       <Card>
         <Label>LANGUAGE ON THE PAGE</Label>
         <Choices
-          values={["Mandarin (Simplified Chinese)", "Spanish", "Hindi"]}
+          values={["Spanish", "Hindi"]}
           value={ocrLanguage}
           onChange={(v) => {
-            if (!busy) setOcrLanguage(v);
+            setOcrLanguage(v);
+            setResult(null);
+            setError("");
+            if (lastFile.current) void read(lastFile.current, v);
           }}
         />
+        <Copy>
+          Select the language printed on the page. Changing it rereads the last
+          file.
+        </Copy>
         <input
           ref={photo}
           aria-label="Take a document photo"
@@ -161,10 +208,25 @@ export default function Scan() {
             void read(selected);
           }}
         />
-        <Button disabled={busy} onPress={() => photo.current?.click()}>
+        <Button
+          disabled={busy}
+          onPress={() => {
+            if (!ocrLanguage)
+              setError("Choose the language printed on the page first.");
+            else photo.current?.click();
+          }}
+        >
           Take a photo
         </Button>
-        <Button secondary disabled={busy} onPress={() => file.current?.click()}>
+        <Button
+          secondary
+          disabled={busy}
+          onPress={() => {
+            if (!ocrLanguage)
+              setError("Choose the language printed on the page first.");
+            else file.current?.click();
+          }}
+        >
           Upload photo or document
         </Button>
         <Copy>
@@ -196,20 +258,28 @@ export default function Scan() {
         <Input
           accessibilityLabel="Document text"
           multiline
-          editable={!busy}
           maxLength={5000}
           value={text}
           onChangeText={(v) => {
+            if (current.current) cancel();
             setText(v);
+            setOcrConfidence(undefined);
             setResult(null);
             setError("");
           }}
           placeholder="Extracted text appears here. You can also paste text…"
         />
         <Copy>{text.length} / 5,000 characters</Copy>
+        {!text.trim() && (
+          <Copy>
+            No extracted text yet. You can paste text here or wait for scanning
+            to finish.
+          </Copy>
+        )}
         <Button
-          disabled={busy || !text.trim()}
+          busy={explaining}
           onPress={() => {
+            if (current.current) cancel();
             setError("");
             setResult(null);
             void generate(text);
@@ -221,13 +291,15 @@ export default function Scan() {
           secondary
           disabled={busy}
           onPress={() => {
+            lastFile.current = undefined;
             setName("Sample document");
             setNotes([]);
             setError("");
             setStatus("");
             const value = examples.understand.English;
             setText(value);
-            void generate(value);
+            setOcrConfidence(undefined);
+            void generate(value, undefined, null);
           }}
         >
           Try a sample document
@@ -238,7 +310,7 @@ export default function Scan() {
         <View style={{ gap: 16 }}>
           <Label>
             {result.responseKind === "glossary"
-              ? "BUSINESS TERMS FOUND"
+              ? "MATCHING WORDS · NOT A DOCUMENT SUMMARY"
               : "YOUR EXPLANATION"}
           </Label>
           <Card>

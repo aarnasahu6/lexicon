@@ -3,11 +3,7 @@ import assert from "node:assert/strict";
 import { offlineResponse, examples } from "../src/services/offline";
 import { terms } from "../src/data/terms";
 import { ResultSchema, Language } from "../src/data/types";
-for (const language of [
-  "Hindi / Hinglish",
-  "Spanish",
-  "English",
-] as Language[]) {
+for (const language of ["Hindi", "Spanish", "English"] as Language[]) {
   test(`${language}: both core offline flows produce valid explanations`, () => {
     for (const action of ["bridge", "understand"] as const) {
       const r = offlineResponse({
@@ -53,11 +49,7 @@ test("invalid explanation is rejected", () =>
 test("every everyday scenario works in all three languages", async () => {
   const { scenarios } = await import("../src/services/offline");
   for (const scenario of scenarios)
-    for (const language of [
-      "Hindi / Hinglish",
-      "Spanish",
-      "English",
-    ] as Language[]) {
+    for (const language of ["Hindi", "Spanish", "English"] as Language[]) {
       const output = offlineResponse({
         language,
         action: "bridge",

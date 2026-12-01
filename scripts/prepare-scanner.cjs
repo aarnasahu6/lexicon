@@ -2,6 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const out = path.resolve(__dirname, "../public/scanner/vendor");
 fs.mkdirSync(out, { recursive: true });
+// Remove obsolete generated language assets from incremental builds.
+fs.rmSync(path.join(out, "chi_sim.traineddata.gz"), { force: true });
 function copy(from, to) {
   fs.cpSync(from, path.join(out, to), { recursive: true });
 }
@@ -25,7 +27,7 @@ for (const file of ["pdf.mjs", "pdf.worker.mjs"])
 for (const dir of ["cmaps", "standard_fonts", "wasm"])
   copy(path.join(pdf, dir), dir);
 copy(path.join(pdf, "LICENSE"), "PDFJS-LICENSE");
-for (const lang of ["eng", "spa", "hin", "chi_sim"]) {
+for (const lang of ["eng", "spa", "hin"]) {
   const pkg = require(`@tesseract.js-data/${lang}`);
   copy(
     path.join(pkg.langPath, `${lang}.traineddata.gz`),

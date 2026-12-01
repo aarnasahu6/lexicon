@@ -34,7 +34,13 @@ export interface LocalRepository {
 export const localRepository: LocalRepository = {
   async load() {
     const raw = await AsyncStorage.getItem("lexicon:v1");
-    return raw ? schema.parse(JSON.parse(raw)) : emptyStore;
+    if (!raw) return emptyStore;
+    const stored = JSON.parse(raw);
+    // Preserve vocabulary/history while migrating old learning-language preferences.
+    if (stored.profile?.language === "Hindi / Hinglish")
+      stored.profile.language = "Hindi";
+    if (stored.profile?.language === "English") stored.profile = null;
+    return schema.parse(stored);
   },
   async save(data) {
     await AsyncStorage.setItem("lexicon:v1", JSON.stringify(data));

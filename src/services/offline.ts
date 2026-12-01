@@ -16,8 +16,7 @@ export const scenarios: Scenario[] = [
     title: "Growing efficiently",
     inputs: {
       English: "We are selling more without increasing our fixed costs.",
-      "Hindi / Hinglish":
-        "Hamari sales badh rahi hain bina fixed costs badhaye.",
+      Hindi: "Hamari sales badh rahi hain bina fixed costs badhaye.",
       Spanish: "Vendemos más sin aumentar los costos fijos.",
     },
     simple:
@@ -33,7 +32,7 @@ export const scenarios: Scenario[] = [
     title: "Keeping clients",
     inputs: {
       English: "We want more of our existing customers to stay with us.",
-      "Hindi / Hinglish":
+      Hindi:
         "Hum chahte hain ki hamare existing customers hamare saath bane rahein.",
       Spanish: "Queremos que más clientes actuales sigan con nosotros.",
     },
@@ -50,7 +49,7 @@ export const scenarios: Scenario[] = [
     inputs: {
       English:
         "We need to decide how much money to reinvest and how much to return to shareholders.",
-      "Hindi / Hinglish":
+      Hindi:
         "Humein decide karna hai kitna paisa reinvest karein aur kitna shareholders ko dein.",
       Spanish:
         "Debemos decidir cuánto reinvertir y cuánto devolver a los accionistas.",
@@ -69,7 +68,7 @@ export const scenarios: Scenario[] = [
     inputs: {
       English:
         "The new service could take longer and cost more to launch than we planned.",
-      "Hindi / Hinglish":
+      Hindi:
         "Nayi service launch karne mein planned se zyada time aur paisa lag sakta hai.",
       Spanish:
         "El lanzamiento del nuevo servicio podría tardar más y costar más de lo previsto.",
@@ -85,7 +84,7 @@ export const scenarios: Scenario[] = [
   {
     title: "Rising costs",
     inputs: {
-      "Hindi / Hinglish":
+      Hindi:
         "Company ke expenses bahut badh rahe hain but sales utni nahi badh rahi.",
       Spanish:
         "Los gastos de la empresa están creciendo mucho, pero las ventas no crecen al mismo ritmo.",
@@ -103,8 +102,7 @@ export const scenarios: Scenario[] = [
   {
     title: "Paying bills",
     inputs: {
-      "Hindi / Hinglish":
-        "Company ke paas abhi bills pay karne ke liye cash kam hai.",
+      Hindi: "Company ke paas abhi bills pay karne ke liye cash kam hai.",
       Spanish:
         "La empresa tiene poco efectivo para pagar sus facturas próximas.",
       English: "The company is short of cash to pay its upcoming bills.",
@@ -120,8 +118,7 @@ export const scenarios: Scenario[] = [
   {
     title: "New investors",
     inputs: {
-      "Hindi / Hinglish":
-        "Naye shares issue hone se mera ownership percentage kam ho gaya.",
+      Hindi: "Naye shares issue hone se mera ownership percentage kam ho gaya.",
       Spanish:
         "Mi porcentaje de participación bajó cuando se emitieron nuevas acciones.",
       English:
@@ -139,8 +136,7 @@ export const scenarios: Scenario[] = [
   {
     title: "Buying equipment",
     inputs: {
-      "Hindi / Hinglish":
-        "Company nayi machines kharidne par paisa laga rahi hai.",
+      Hindi: "Company nayi machines kharidne par paisa laga rahi hai.",
       Spanish: "La empresa está invirtiendo dinero en maquinaria nueva.",
       English: "The company is spending money on new machinery.",
     },
@@ -155,7 +151,7 @@ export const scenarios: Scenario[] = [
   {
     title: "Borrowing to grow",
     inputs: {
-      "Hindi / Hinglish": "Company expansion ke liye loan le rahi hai.",
+      Hindi: "Company expansion ke liye loan le rahi hai.",
       Spanish: "La empresa está pidiendo un préstamo para expandirse.",
       English: "The company is borrowing money to fund its expansion.",
     },
@@ -170,8 +166,7 @@ export const scenarios: Scenario[] = [
   {
     title: "Money in inventory",
     inputs: {
-      "Hindi / Hinglish":
-        "Hamara paisa stock mein phansa hua hai jo abhi bika nahi.",
+      Hindi: "Hamara paisa stock mein phansa hua hai jo abhi bika nahi.",
       Spanish:
         "Tenemos dinero inmovilizado en inventario que todavía no se ha vendido.",
       English: "Our cash is tied up in inventory that has not sold yet.",
@@ -191,7 +186,7 @@ const marginText =
 export const examples = {
   bridge: scenarios.find((s) => s.title === "Rising costs")!.inputs,
   understand: {
-    "Hindi / Hinglish": marginText,
+    Hindi: marginText,
     Spanish: marginText,
     English: marginText,
   },
@@ -220,7 +215,7 @@ export function offlineResponse(req: ExplanationRequest) {
       professionalVersion: scenario.professional,
       concepts: scenario.concepts.map((n) => all.find((t) => t.term === n)),
       localizedExplanation:
-        req.language === "Hindi / Hinglish"
+        req.language === "Hindi"
           ? scenario.hi
           : req.language === "Spanish"
             ? scenario.es
@@ -238,7 +233,7 @@ export function offlineResponse(req: ExplanationRequest) {
         all.find((t) => t.term === n),
       ),
       localizedExplanation:
-        req.language === "Hindi / Hinglish"
+        req.language === "Hindi"
           ? "150 basis points ka matlab 1.5 percentage points hai. Lower-margin products zyada bikne se gross margin girne ki expectation hai."
           : req.language === "Spanish"
             ? "Se espera que el margen bruto caiga 1,5 puntos porcentuales por vender una mayor proporción de productos con menor margen."

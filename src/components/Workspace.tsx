@@ -24,7 +24,7 @@ export default function Workspace({
   const { data, saveTerm, addHistory } = useApp();
   const params = useLocalSearchParams<{ text?: string; historyId?: string }>();
   const [language, setLanguage] = useState<Language>(
-      data.profile?.language || "Hindi / Hinglish",
+      data.profile?.language || "Hindi",
     ),
     [input, setInput] = useState(""),
     [result, setResult] = useState<Result | null>(null),
@@ -93,7 +93,7 @@ export default function Workspace({
           : "Look up business and finance terms in your text, or unpack an included scenario."}
       </Copy>
       <Choices
-        values={["Hindi / Hinglish", "Spanish", "English"] as const}
+        values={["Spanish", "Hindi"] as const}
         value={language}
         onChange={(v) => {
           setLanguage(v);

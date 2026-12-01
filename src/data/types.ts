@@ -1,9 +1,5 @@
 import { z } from "zod";
-export const LanguageSchema = z.enum([
-  "Hindi / Hinglish",
-  "Spanish",
-  "English",
-]);
+export const LanguageSchema = z.enum(["Hindi", "Spanish", "English"]);
 export type Language = z.infer<typeof LanguageSchema>;
 export const ProfileSchema = z.object({
   language: LanguageSchema,

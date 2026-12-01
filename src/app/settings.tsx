@@ -27,7 +27,7 @@ export default function Settings() {
         <Copy>
           This edition includes {terms("English").length} business and finance
           terms, {scenarios.length} everyday-to-professional scenarios, and a
-          financial-report example in English, Spanish, and Hinglish.
+          financial-report example with Spanish and Hindi learning support.
         </Copy>
         <Copy>
           All explanations are built in. The app does not send your text to an

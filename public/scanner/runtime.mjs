@@ -137,7 +137,7 @@ async function extract(file, language, progress, signal) {
       notes.push(
         "Some words may be unclear. Check the extracted text before relying on the explanation.",
       );
-    return { text: text.slice(0, MAX_CHARS), notes };
+    return { text: text.slice(0, MAX_CHARS), notes, confidence };
   } catch (error) {
     if (error?.name === "PasswordException")
       throw new Error(
@@ -150,8 +150,9 @@ async function extract(file, language, progress, signal) {
     throw error;
   } finally {
     signal.removeEventListener("abort", cancel);
-    await worker?.terminate().catch(() => {});
-    await loading?.destroy().catch(() => {});
+    // Cleanup must not keep extracted text or the review controls waiting.
+    void worker?.terminate().catch(() => {});
+    void loading?.destroy().catch(() => {});
   }
 }
 globalThis.lexiconScanner = { extract };

@@ -16,7 +16,7 @@ export default function Onboarding() {
   const { data, setProfile, error } = useApp();
   const [p, setP] = useState<Profile>(
     data.profile || {
-      language: "Hindi / Hinglish",
+      language: "Hindi",
       stage: "Student",
       field: "Finance",
     },
@@ -34,7 +34,7 @@ export default function Onboarding() {
         <Label>01 · YOUR LANGUAGE</Label>
         <Copy>Which language do you want help with?</Copy>
         <Choices
-          values={["Hindi / Hinglish", "Spanish", "English"] as const}
+          values={["Spanish", "Hindi"] as const}
           value={p.language}
           onChange={(language) => setP({ ...p, language })}
         />

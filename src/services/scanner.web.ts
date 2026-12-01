@@ -1,4 +1,4 @@
-type Extraction = { text: string; notes: string[] };
+type Extraction = { text: string; notes: string[]; confidence?: number };
 type Scanner = {
   extract: (
     file: File,
@@ -26,7 +26,7 @@ export function loadScanner(): Promise<Scanner> {
       const base = entry
         ? entry.src.split("/_expo/")[0]
         : window.location.origin;
-      script.src = base + "/scanner/runtime.mjs";
+      script.src = base + "/scanner/runtime.mjs?v=review-2";
       const timeout = window.setTimeout(() => fail(), 45000);
       function fail() {
         clearTimeout(timeout);

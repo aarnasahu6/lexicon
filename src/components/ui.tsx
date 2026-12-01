@@ -149,7 +149,7 @@ export function Choices<T extends string>({
         <Pressable
           key={item}
           accessibilityRole="radio"
-          accessibilityState={{ selected: value === item }}
+          accessibilityState={{ checked: value === item }}
           onPress={() => onChange(item)}
           style={[s.chip, value === item && s.chipSelected]}
         >

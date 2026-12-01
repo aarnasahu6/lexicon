@@ -247,16 +247,12 @@ export function terms(language: Language): Concept[] {
       term,
       definition,
       localizedExplanation:
-        language === "Hindi / Hinglish"
-          ? hi
-          : language === "Spanish"
-            ? es
-            : definition,
+        language === "Hindi" ? hi : language === "Spanish" ? es : definition,
       example,
     }),
   );
 }
 export const packs = [
-  { id: "hi-finance", language: "Hindi / Hinglish", version: 3 },
+  { id: "hi-finance", language: "Hindi", version: 3 },
   { id: "es-finance", language: "Spanish", version: 3 },
 ];
