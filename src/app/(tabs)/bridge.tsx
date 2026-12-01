@@ -1,4 +1,4 @@
-import Workspace from "../../components/Workspace";
-export default function Bridge() {
-  return <Workspace action="bridge" />;
+import { Redirect } from "expo-router";
+export default function RetiredBridge() {
+  return <Redirect href="/understand" />;
 }

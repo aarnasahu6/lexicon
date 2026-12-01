@@ -1,3 +1,4 @@
+import QuestionBox from "../../components/QuestionBox";
 import { scanReviewReason, noScanMatches } from "../../services/scan-review";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
@@ -20,6 +21,9 @@ import { loadScanner } from "../../services/scanner.web";
 export default function Scan() {
   const { data, saveTerm } = useApp();
   const [text, setText] = useState("");
+  const [language, setLanguage] = useState<"Hindi" | "Spanish">(
+    data.profile?.language === "Spanish" ? "Spanish" : "Hindi",
+  );
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -35,6 +39,7 @@ export default function Scan() {
   const current = useRef<AbortController | null>(null);
   useEffect(() => () => current.current?.abort(), []);
   useEffect(() => {
+    setLanguage(data.profile?.language === "Spanish" ? "Spanish" : "Hindi");
     setResult(null);
   }, [data.profile?.language]);
 
@@ -59,7 +64,7 @@ export default function Scan() {
     setExplaining(true);
     try {
       const output = await explain({
-        language: data.profile?.language || "Hindi",
+        language,
         stage: data.profile?.stage || "Student",
         field: data.profile?.field || "General Business",
         action: "understand",
@@ -260,6 +265,16 @@ export default function Scan() {
       {notes.map((note) => (
         <Notice key={note}>{note}</Notice>
       ))}
+      <Label>EXPLANATION LANGUAGE</Label>
+      <Choices
+        values={["Spanish", "Hindi"] as const}
+        value={language}
+        onChange={(v) => {
+          setLanguage(v);
+          setResult(null);
+          setError("");
+        }}
+      />
       <Card>
         <Label>EXTRACTED TEXT · REVIEW OR EDIT</Label>
         <Input
@@ -289,7 +304,7 @@ export default function Scan() {
             if (current.current) cancel();
             setError("");
             setResult(null);
-            void generate(text);
+            void generate(text, undefined, null);
           }}
         >
           Explain reviewed text →
@@ -322,7 +337,7 @@ export default function Scan() {
           </Label>
           <Card>
             <Copy>{result.simpleMeaning}</Copy>
-            {data.profile?.language !== "English" && (
+            {language !== undefined && (
               <Copy>{result.localizedExplanation}</Copy>
             )}
           </Card>
@@ -347,6 +362,7 @@ export default function Scan() {
             </Card>
           ))}
           <Notice>{result.whyItMatters}</Notice>
+          <QuestionBox language={language} context={text} />
         </View>
       )}
     </Screen>

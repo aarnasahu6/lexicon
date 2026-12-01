@@ -36,6 +36,8 @@ const aliases: Record<string, string[]> = {
   "Cash flow": ["flujo de caja"],
   "Gross margin": ["margen bruto"],
   "Operating margin": ["margen operativo"],
+  "Operating expenses": ["gastos operativos", "costos operativos"],
+  "Basis points": ["puntos basicos", "आधार अंक"],
   "Net income": ["beneficio neto"],
   Dilution: ["dilución"],
 };

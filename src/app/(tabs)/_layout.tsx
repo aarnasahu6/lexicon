@@ -29,15 +29,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color }) => <Icon name="grid-outline" color={color} />,
         }}
       />
-      <Tabs.Screen
-        name="bridge"
-        options={{
-          title: "Bridge",
-          tabBarIcon: ({ color }) => (
-            <Icon name="swap-horizontal-outline" color={color} />
-          ),
-        }}
-      />
+      <Tabs.Screen name="bridge" options={{ href: null }} />
       <Tabs.Screen
         name="understand"
         options={{

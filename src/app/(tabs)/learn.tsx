@@ -1,3 +1,4 @@
+import QuestionBox from "../../components/QuestionBox";
 import { localizedSavedTerms } from "../../services/learning-language";
 import { lookupNames } from "../../services/term-matching";
 import { useEffect, useState } from "react";
@@ -78,6 +79,7 @@ export default function Learn() {
           setSearch("");
         }}
       />
+      <QuestionBox language={language} />
       {deck.length > 0 && (
         <Button
           secondary
@@ -152,7 +154,7 @@ export default function Learn() {
               <Copy>
                 {search
                   ? "No matching terms. Try a different search."
-                  : "Save a concept from Bridge, or explore the finance glossary."}
+                  : "Save a concept from Understand or Scan, or explore the finance glossary."}
               </Copy>
               <Button
                 secondary

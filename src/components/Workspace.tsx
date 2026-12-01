@@ -90,7 +90,7 @@ export default function Workspace({
       <Copy>
         {action === "bridge"
           ? "Explore everyday situations and learn how finance professionals say it."
-          : "Look up business and finance terms in your text, or unpack an included scenario."}
+          : "Ask what a business term means, compare two terms, or ask for a usage example in Spanish or Hindi."}
       </Copy>
       <Choices
         values={["Spanish", "Hindi"] as const}
@@ -161,7 +161,7 @@ export default function Workspace({
       {error && <Notice error>{error}</Notice>}
       {result && (
         <View style={{ gap: 16 }}>
-          <Label>YOUR LANGUAGE BRIDGE</Label>
+          <Label>YOUR EXPLANATION</Label>
           <Card>
             <Label>
               01 ·{" "}
@@ -190,7 +190,7 @@ export default function Workspace({
             </Card>
           )}
           <Card style={{ backgroundColor: c.secondary }}>
-            <Label>{action === "bridge" ? "03" : "02"} · LANGUAGE BRIDGE</Label>
+            <Label>{action === "bridge" ? "03" : "02"} · IN YOUR LANGUAGE</Label>
             <Copy>{result.localizedExplanation}</Copy>
           </Card>
           <Label>FINANCE CONCEPTS · EXPLAIN IT</Label>

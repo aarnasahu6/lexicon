@@ -14,13 +14,6 @@ import { colors as c, fonts as f } from "../../components/theme";
 import { useApp } from "../../state/AppState";
 const actions = [
   {
-    name: "Bridge",
-    path: "bridge",
-    icon: "swap-horizontal-outline",
-    text: "Your words. A professional voice.",
-    detail: "Turn everyday language into finance language.",
-  },
-  {
     name: "Understand",
     path: "understand",
     icon: "bulb-outline",
@@ -130,7 +123,7 @@ export default function Home() {
       <Label>RECENT ACTIVITY</Label>
       {!data.history.length ? (
         <Copy style={{ color: c.muted }}>
-          Your first discovery starts with Bridge. It will appear here.
+          Your first discovery starts with Understand. It will appear here.
         </Copy>
       ) : (
         data.history.slice(0, 3).map((h) => (
@@ -139,14 +132,14 @@ export default function Home() {
             key={h.id}
             onPress={() =>
               router.push({
-                pathname: ("/(tabs)/" + h.action_type) as "/(tabs)/bridge",
+                pathname: "/(tabs)/understand",
                 params: { historyId: h.id },
               })
             }
           >
             <Card>
               <Label>
-                {h.action_type} · {new Date(h.created_at).toLocaleDateString()}
+                Understand · {new Date(h.created_at).toLocaleDateString()}
               </Label>
               <Copy numberOfLines={2}>{h.input_text}</Copy>
             </Card>

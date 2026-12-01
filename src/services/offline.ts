@@ -1,3 +1,4 @@
+import { answerQuestion, isQuestion } from "./questions";
 import { matchingConcepts } from "./term-matching";
 import { ExplanationRequest, Language, ResultSchema } from "../data/types";
 import { terms } from "../data/terms";
@@ -259,11 +260,24 @@ export function offlineResponse(req: ExplanationRequest) {
       whyItMatters:
         "The company may keep less gross profit from each dollar of sales. This describes an expectation, not a confirmed result.",
     });
+  if (isQuestion(req.input)) {
+    const answer = answerQuestion(req.input, req.language);
+    return ResultSchema.parse({
+      responseKind: "glossary",
+      simpleMeaning: answer.concepts
+        .map((t) => `${t.term}: ${t.definition}`)
+        .join("\n\n"),
+      professionalVersion: answer.concepts[0].example,
+      concepts: answer.concepts,
+      localizedExplanation: answer.text,
+      whyItMatters: `${answer.title}. Based on the local glossary; examples are illustrative, not claims about your document.`,
+    });
+  }
   const matches = matchingConcepts(req.input, req.language);
   const selected = matches.slice(0, 8);
   if (!selected.length)
     throw new Error(
-      "No matching term yet. Choose a situation above, try the example, or look up a term such as liquidity, revenue, or EBITDA. This offline edition does not generate new rewrites.",
+      "No matching term yet. Try asking what liquidity means, compare revenue and net income, or request an example of debt. The local library cannot answer every business question.",
     );
   return ResultSchema.parse({
     responseKind: "glossary",
