@@ -4,6 +4,13 @@ import { macroEntries } from "./macroeconomics";
 type Entry = [string, string, string, string, string];
 const entries: Entry[] = [
   [
+    "Management",
+    "The work of planning, organizing and coordinating people and resources. The word alone does not specify workload, cost, or a percentage measure.",
+    "प्रबंधन: लोगों और संसाधनों की योजना बनाना, व्यवस्था करना और समन्वय करना। केवल इस शब्द से काम का बोझ, लागत या प्रतिशत का माप स्पष्ट नहीं होता।",
+    "Gestión: trabajo de planificar, organizar y coordinar personas y recursos. La palabra por sí sola no especifica carga de trabajo, costos ni una medida porcentual.",
+    "Hiring more people may increase the coordination required from management.",
+  ],
+  [
     "Earnings per share",
     "Profit attributable to common shareholders divided by the relevant share count; diluted EPS also reflects potential dilution.",
     "Common shareholders ka profit, relevant shares ki sankhya se divide hota hai; diluted EPS possible dilution bhi dikhata hai.",

@@ -15,6 +15,7 @@ export function mainlyNonLatin(text: string) {
   return native > 20 && native > (text.match(/[a-z]/gi) || []).length;
 }
 const aliases: Record<string, string[]> = {
+  Management: ["gestión", "gestion", "प्रबंधन"],
   ...macroAliases,
   "Earnings per share": ["eps", "diluted eps", "beneficio por acción"],
   "Pre-tax profit margin": ["pretax profit margin", "pre tax profit margin"],

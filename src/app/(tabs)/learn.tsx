@@ -1,5 +1,6 @@
+import { localizedSavedTerms } from "../../services/learning-language";
 import { lookupNames } from "../../services/term-matching";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View, Pressable } from "react-native";
 import {
   Screen,
@@ -23,11 +24,18 @@ export default function Learn() {
     [flash, setFlash] = useState(false),
     [index, setIndex] = useState(0),
     [revealed, setRevealed] = useState(false);
-  const language = data.profile?.language || "Hindi";
+  const [language, setLanguage] = useState<"Spanish" | "Hindi">(
+    data.profile?.language === "Spanish" ? "Spanish" : "Hindi",
+  );
+  useEffect(() => {
+    setLanguage(data.profile?.language === "Spanish" ? "Spanish" : "Hindi");
+    setRevealed(false);
+  }, [data.profile?.language]);
+  const localizedSaved = localizedSavedTerms(data.saved, language);
   const items = (
     filter === "Explore all"
       ? terms(language)
-      : data.saved.filter((t) => filter !== "Learned" || t.learned)
+      : localizedSaved.filter((t) => filter !== "Learned" || t.learned)
   ).filter((t) =>
     `${t.term} ${t.definition} ${t.localizedExplanation} ${lookupNames(t.term).join(" ")}`
       .normalize("NFD")
@@ -40,7 +48,7 @@ export default function Learn() {
           .toLowerCase(),
       ),
   );
-  const deck = data.saved;
+  const deck = localizedSaved;
   const active = deck[index % Math.max(deck.length, 1)];
   const [feedback, setFeedback] = useState("");
   async function safely(fn: () => Promise<void>) {
@@ -60,6 +68,16 @@ export default function Learn() {
         {data.saved.filter((t) => t.learned).length} learned ·{" "}
         {data.saved.length} saved · {terms("English").length} terms to explore
       </Copy>
+      <Label>EXPLANATION LANGUAGE</Label>
+      <Choices
+        values={["Spanish", "Hindi"] as const}
+        value={language}
+        onChange={(value) => {
+          setLanguage(value);
+          setRevealed(false);
+          setSearch("");
+        }}
+      />
       {deck.length > 0 && (
         <Button
           secondary

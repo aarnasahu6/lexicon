@@ -13,6 +13,23 @@ type Scenario = {
 };
 export const scenarios: Scenario[] = [
   {
+    title: "Management as the team grows",
+    inputs: {
+      Spanish:
+        "La gestión aumenta al 100 % a medida que contratamos a más personas",
+      Hindi: "अधिक लोगों को नियुक्त करने के साथ प्रबंधन बढ़कर 100% हो जाता है।",
+      English: "Management increases to 100% as we hire more people.",
+    },
+    simple:
+      "The sentence connects hiring more people with increased management activity. It does not define what is being measured at 100%. “To 100%” does not establish that workload or costs doubled.",
+    professional:
+      "As headcount grows, management requirements increase; the metric and baseline behind the 100% figure need clarification.",
+    concepts: ["Management"],
+    hi: "इस वाक्य में अधिक लोगों की नियुक्ति के साथ प्रबंधन बढ़ने की बात है। लेकिन 100% किस माप का है, यह स्पष्ट नहीं है। इससे काम या लागत दोगुनी होने का निष्कर्ष नहीं निकलता।",
+    es: "La frase relaciona contratar a más personas con un aumento de la gestión, pero no aclara qué se mide al 100 %. «Al 100 %» no demuestra que el trabajo o los costos se hayan duplicado.",
+    why: "Clarify whether gestión means coordination, administrative workload or costs, and specify the baseline. In Spanish, aumentar al 100 % (to 100%) differs from aumentar un 100 % (by 100%).",
+  },
+  {
     title: "Growing efficiently",
     inputs: {
       English: "We are selling more without increasing our fixed costs.",
@@ -198,6 +215,7 @@ const normalize = (s: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[.,!?‘’'“”"—–-]/g, "")
     .replace(/[:;()[\]{}]/g, " ")
+    .replace(/\s*%/g, "%")
     .replace(/\s+/g, " ")
     .trim();
 export function offlineResponse(req: ExplanationRequest) {
