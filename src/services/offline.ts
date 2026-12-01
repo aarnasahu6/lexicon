@@ -1,4 +1,4 @@
-import { macroAliases } from "../data/macroeconomics";
+import { matchingConcepts } from "./term-matching";
 import { ExplanationRequest, Language, ResultSchema } from "../data/types";
 import { terms } from "../data/terms";
 type Scenario = {
@@ -241,35 +241,7 @@ export function offlineResponse(req: ExplanationRequest) {
       whyItMatters:
         "The company may keep less gross profit from each dollar of sales. This describes an expectation, not a confirmed result.",
     });
-  const aliases: Record<string, string[]> = {
-    ...macroAliases,
-    "Earnings per share": ["eps", "diluted eps", "beneficio por acción"],
-    "Pre-tax profit margin": ["pretax profit margin", "pre tax profit margin"],
-    "Share buybacks": ["share repurchases", "buybacks", "recompras"],
-    Dividend: ["dividends", "dividendos"],
-    "Operating leverage": ["apalancamiento operativo"],
-    "Client retention": ["customer retention", "retención de clientes"],
-    "Capital allocation": ["asignación de capital"],
-    "Year-over-year growth": ["yoy", "year over year growth"],
-    "Forward-looking statements": ["forward looking statement"],
-    Revenue: ["sales", "ventas", "ingresos"],
-    Liquidity: ["liquidez"],
-    Debt: ["loan", "préstamo", "deuda"],
-    Equity: ["patrimonio"],
-    Assets: ["activos"],
-    Liabilities: ["pasivos"],
-    "Working capital": ["capital de trabajo"],
-    "Cash flow": ["flujo de caja"],
-    "Gross margin": ["margen bruto"],
-    "Operating margin": ["margen operativo"],
-    "Net income": ["beneficio neto"],
-    Dilution: ["dilución"],
-  };
-  const matches = all.filter((t) =>
-    [t.term, ...(aliases[t.term] || [])].some((n) =>
-      new RegExp("(?:^|\\s)" + normalize(n) + "(?:$|\\s)").test(input),
-    ),
-  );
+  const matches = matchingConcepts(req.input, req.language);
   const selected = matches.slice(0, 8);
   if (!selected.length)
     throw new Error(

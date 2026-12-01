@@ -1,4 +1,4 @@
-import { macroAliases } from "../../data/macroeconomics";
+import { lookupNames } from "../../services/term-matching";
 import { useState } from "react";
 import { View, Pressable } from "react-native";
 import {
@@ -29,7 +29,7 @@ export default function Learn() {
       ? terms(language)
       : data.saved.filter((t) => filter !== "Learned" || t.learned)
   ).filter((t) =>
-    `${t.term} ${t.definition} ${t.localizedExplanation} ${(macroAliases[t.term] || []).join(" ")}`
+    `${t.term} ${t.definition} ${t.localizedExplanation} ${lookupNames(t.term).join(" ")}`
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()

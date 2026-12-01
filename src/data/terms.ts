@@ -1,3 +1,4 @@
+import { hindiFinanceEntries } from "./hindi-finance";
 import { Concept, Language } from "./types";
 import { macroEntries } from "./macroeconomics";
 type Entry = [string, string, string, string, string];
@@ -242,7 +243,7 @@ const entries: Entry[] = [
   ],
 ];
 export function terms(language: Language): Concept[] {
-  return [...entries, ...macroEntries].map(
+  return [...entries, ...macroEntries, ...hindiFinanceEntries].map(
     ([term, definition, hi, es, example]) => ({
       term,
       definition,

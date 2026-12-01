@@ -1,3 +1,4 @@
+import { mainlyNonLatin, matchingConcepts } from "./term-matching";
 // OCR confidence is a quality signal, not proof that a document was read correctly.
 export function scanReviewReason(
   text: string,
@@ -5,10 +6,8 @@ export function scanReviewReason(
 ): string | null {
   if (confidence !== undefined && confidence < 70)
     return "The photo may have been read in the wrong language or contains unclear text. Select the language printed on the page and scan again, or correct the text below. No automatic explanation was generated.";
-  const nonLatin = (text.match(/[\u0900-\u097f\u3400-\u9fff]/g) || []).length;
-  const latin = (text.match(/[a-z]/gi) || []).length;
-  if (nonLatin > 20 && nonLatin > latin)
-    return "Text extracted. Lexicon can read this script, but its current glossary cannot translate or explain a full document in this script. Paste an English translation to look up supported business terms. Isolated English fragments will not be treated as the document’s topic.";
+  if (mainlyNonLatin(text) && matchingConcepts(text, "English").length === 0)
+    return "Text extracted, but no supported finance terms were found in this passage. Isolated English fragments will not be treated as the document’s topic. You can review or correct the text; Lexicon does not yet provide full-document translation.";
   return null;
 }
 export const noScanMatches =

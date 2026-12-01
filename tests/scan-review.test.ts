@@ -36,3 +36,49 @@ test("the provided election-glossary introduction does not match debt", () => {
     /No matching term/,
   );
 });
+
+test("Hindi FPI screenshot finds relevant concepts rather than a script warning", () => {
+  const input =
+    "रिकॉर्ड विदेशी निवेश (FPI Inflows): नवंबर 2026 में विदेशी निवेशकों ने भारतीय इक्विटी में ₹1.22 लाख करोड़ से ₹1.27 लाख करोड़ से अधिक का शुद्ध निवेश (Net Buying) किया, जिसे मासिक स्तर पर एक बड़ा रिकॉर्ड माना जा रहा है।";
+  assert.equal(scanReviewReason(input, 91), null);
+  const output = offlineResponse({
+    language: "Hindi",
+    action: "understand",
+    stage: "Student",
+    field: "Finance",
+    input,
+  });
+  for (const term of [
+    "Equity",
+    "Foreign investment",
+    "Foreign portfolio investment",
+    "Net buying",
+  ])
+    assert.ok(
+      output.concepts.some((t) => t.term === term),
+      term,
+    );
+  assert.ok(!output.concepts.some((t) => t.term === "Debt"));
+  assert.match(output.localizedExplanation, /शुद्ध खरीद/);
+  assert.doesNotMatch(output.simpleMeaning, /1.22|2026|record/i);
+});
+test("Hindi-only finance terms work without English labels or whitespace at punctuation", () => {
+  const input = "विदेशी पोर्टफोलियो निवेश। शुद्ध खरीद,इक्विटी।";
+  const output = offlineResponse({
+    language: "Spanish",
+    action: "understand",
+    stage: "Intern",
+    field: "Finance",
+    input,
+  });
+  assert.ok(output.concepts.some((t) => t.term === "Net buying"));
+  assert.ok(
+    output.concepts.some((t) => t.term === "Foreign portfolio investment"),
+  );
+});
+test("low confidence still blocks a finance-looking OCR result", () => {
+  assert.match(
+    scanReviewReason("विदेशी पोर्टफोलियो निवेश (FPI Inflows)", 45)!,
+    /wrong language/,
+  );
+});

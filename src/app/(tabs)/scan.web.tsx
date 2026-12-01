@@ -250,6 +250,13 @@ export default function Scan() {
         need an internet connection to load initially. Clear, printed text works
         best.
       </Notice>
+      {ocrConfidence !== undefined && text.trim() && (
+        <Notice>
+          Check names, numbers and currency symbols against the image. OCR can
+          misread them even when most words are clear. Explanations define
+          matching terms; they do not verify the figures or claims.
+        </Notice>
+      )}
       {notes.map((note) => (
         <Notice key={note}>{note}</Notice>
       ))}

@@ -42,7 +42,7 @@ Open http://localhost:8081. This is a local browser preview of the same React Na
 - Home: Bridge, Understand, Scan, Learn, and recent activity.
 - Bridge: ten curated scenarios in English, Spanish, and natural Hinglish: rising costs, paying bills, new investors, buying equipment, borrowing to grow, cash tied up in inventory, growing efficiently, keeping clients, capital allocation, and planning a rollout.
 - Understand: one financial-report scenario demonstrating 150 basis points, plus glossary lookup in pasted text, including common Spanish synonyms.
-- 50 business and finance terms with definitions, localized explanations, and usage examples.
+- 53 business and finance terms with definitions, localized explanations, and usage examples.
 - Saving terms, marking them learned, search, and flashcards.
 - Scan: native camera/photo selection, manual text entry, and an explicitly labeled sample document routed to Understand.
 - Settings: learning preferences and a plain explanation of local data storage.
@@ -131,3 +131,6 @@ Scan review safeguards: readers must explicitly select the printed language; cha
 
 
 The selectable learning and Scan languages are now Spanish and Hindi only. Hindi explanations currently use the existing romanized Hindi content. English remains the professional vocabulary/source language and an internal test fixture, not a selectable learning language. Old Hindi/Hinglish preferences migrate to Hindi; users previously set to English choose a supported language again, retaining saved words and history. Mandarin OCR is removed.
+
+
+Hindi finance recognition: script-based review now checks for supported terms rather than rejecting all Hindi passages. Native Hindi aliases, specific multiword English labels, and curated acronyms such as FPI can identify glossary entries; isolated ambiguous Latin fragments in predominantly Hindi text cannot. New concepts cover foreign investment, foreign portfolio investment, and net buying, with original Hindi and Spanish explanations. No screenshot statistics are stored or asserted as verified facts. Regression tests cover the FPI excerpt, Hindi-only terms, the unrelated election glossary, and low-confidence OCR.

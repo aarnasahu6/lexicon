@@ -19,9 +19,9 @@ for (const language of ["Hindi", "Spanish", "English"] as Language[]) {
         assert.match(r.simpleMeaning, /1.5 percentage points/);
     }
   });
-  test(`${language}: all 50 learning terms have localized meanings`, () => {
-    assert.equal(terms(language).length, 50);
-    assert.equal(new Set(terms(language).map((t) => t.term)).size, 50);
+  test(`${language}: all 53 learning terms have localized meanings`, () => {
+    assert.equal(terms(language).length, 53);
+    assert.equal(new Set(terms(language).map((t) => t.term)).size, 53);
     for (const t of terms(language)) {
       assert.ok(t.localizedExplanation.length > 10);
       assert.ok(t.example.length > 10);
